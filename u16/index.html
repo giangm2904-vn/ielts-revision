@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Pie Rush! – Writing Unit 16.2 quiz</title>
+<title>Pie Rush! – Writing Unit 16 quiz</title>
 <!--
-  PIE RUSH!  ·  CABIN (approx. band 4.5–5.5)  ·  Writing Unit 16.2
-  Kỹ năng/tiêu chí: LR + GRA: tỉ lệ bằng chữ, cấu trúc so sánh Task 1
+  PIE RUSH!  ·  CABIN (approx. band 4.5–5.5)  ·  Writing Unit 16
+  Kỹ năng/tiêu chí: LR + GRA: tỉ lệ bằng chữ, 3 cấu trúc so sánh (while, compared to, times as high as)
   Thời lượng: ≈10 phút, 22 câu · Stage: Warm-up + pre-teach (slide 3)
   Vòng 1: trắc nghiệm (7) · Vòng 2: True/False (5) · Vòng 3: nghe và gõ từ (5) · Vòng 4: điền từ (5)
   Cách dùng:
@@ -22,10 +22,10 @@
    type   = gõ từ: q (câu hỏi), answers (các đáp án chấp nhận, từ đầu tiên là đáp án chính)
    listen: true = máy đọc answers[0], chữ không hiện trên màn hình · time = số giây mỗi câu */
 const GAME_DATA = {
-  title: "PIE RUSH!", subtitle: "Percentages & comparison · Writing Unit 16.2", icon: "🥧",
+  title: "PIE RUSH!", subtitle: "Percentages & comparison · Writing Unit 16", icon: "🥧",
   win: "SWEET VICTORY!", best: "TOP BAKERS", pick: "Pick your snack", teamText: "Choose your team:",
   background: ["🥧", "📊", "🍕", "🍩", "📈", "🍪", "🧁", "⚖️", "🍰", "🔢", "🥨", "🧮"],
-  teacherNote: "two third thiếu -s; followed by + động từ (phải là danh từ); while + danh từ (phải có động từ); respectively viết sai chính tả.",
+  teacherNote: "two third thiếu -s; while + danh từ (phải có động từ); compared to + câu (phải là số hoặc danh từ); twice higher than (phải là twice as high as).",
   info: {"level": "CABIN · approx. band 4.5–5.5", "skill": "Writing vocabulary + grammar", "duration": "≈10 minutes · 22 questions", "stage": "Warm-up"},
   settings: { basePoints: 10, speedBonus: 5, autoReveal: true, endEarly: true, ttsRate: 0.85, teamScore: 'average', defaultTeams: 4, sayAnswer: true },
   teams: [
@@ -51,22 +51,22 @@ const GAME_DATA = {
       {"q": "Laptops 40%, tablets 20%. → The figure for laptops was twice as high as the figure for tablets.", "say": "twice as high as", "answer": "✔️ TRUE", "tip": "20 × 2 = 40"},
       {"q": "Tea 60%, coffee 30%. → Coffee had the largest share.", "say": "Tea had the largest share.", "answer": "❌ FALSE", "tip": "Tea had the largest share."},
       {"q": "Games 50%, news 4%. → Games made up half, while news made up only 4%.", "say": "while news made up only 4 percent", "answer": "✔️ TRUE", "tip": "while + subject + verb"},
-      {"q": "Rice 45%, fruit 30%, tea 25%. → Rice had the largest share, followed by tea.", "say": "followed by fruit", "answer": "❌ FALSE", "tip": "… followed by fruit (30%)"},
-      {"q": "Toys 14%, home decor 15%. → The two figures were almost the same.", "say": "almost the same", "answer": "✔️ TRUE", "tip": "almost the same = similar"},
+      {"q": "Rice 45%, fruit 15%. → The figure for rice was three times as high as the figure for fruit.", "say": "three times as high as", "answer": "✔️ TRUE", "tip": "15 × 3 = 45"},
+      {"q": "Toys 14%, electronics 28%. → The figure for toys was twice as high as the figure for electronics.", "say": "The figure for electronics was twice as high.", "answer": "❌ FALSE", "tip": "The figure for ELECTRONICS was twice as high."},
     ] },
     {"title": "Round 3 · LISTEN & TYPE", "how": "Listen 🔊 and type the word(s). Spelling counts!", "type": "type", "time": 25, "listen": true, "items": [
       {"answers": ["nearly half"], "tip": "nearly half = 45–49%"},
       {"answers": ["proportion"], "tip": "proPORtion = share, percentage"},
-      {"answers": ["followed by"], "tip": "followed by + noun"},
+      {"answers": ["compared to"], "tip": "compared to + number"},
       {"answers": ["two thirds"], "tip": "two thirdS (with s)"},
-      {"answers": ["respectively"], "tip": "reSPECtively = in the same order"},
+      {"answers": ["twice as high as"], "tip": "twice AS high AS"},
     ] },
     {"title": "Round 4 · FILL THE GAP", "how": "Type the missing word. ONE word only!", "type": "type", "time": 25, "items": [
       {"q": "Rice ______ for 48% of farm production in 2024.", "answers": ["accounted"], "tip": "account FOR; 2024 → past simple"},
       {"q": "Laptops made up 55%, ______ tablets made up only 20%.", "answers": ["while", "whereas"], "tip": "while / whereas + S + V"},
-      {"q": "Games had the largest share, followed ______ social media.", "answers": ["by"], "tip": "followed BY + noun"},
+      {"q": "The figure for games was three times ______ high as the figure for news.", "answers": ["as"], "tip": "three times AS high AS"},
       {"q": "Tea made up 67%, compared ______ only 15% for coffee.", "answers": ["to", "with"], "tip": "compared TO + number"},
-      {"q": "Iron had the largest share, ______ 40%.", "answers": ["at", "with"], "tip": "…, AT + number"},
+      {"q": "Nearly ______ of the sales came from furniture: 48%.", "answers": ["half"], "tip": "48% = nearly half"},
     ] },
   ]
 };
