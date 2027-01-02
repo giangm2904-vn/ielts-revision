@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lucky Envelopes</title>
+<!-- Warm-up Unit 8 (Festivals). Luyện: tên lễ hội, phong tục (LR), nghe - đọc clue, phản xạ nói. 9 phút, đặt ở stage Warm-up. round1: answer + 5 clue từ KHÓ đến DỄ. round2: clue = gợi ý emoji, answer, task = thử thách cả lớp. points = điểm của clue 1-5; pick / steal = điểm Round 2. Mỗi đội được chọn số đúng bằng nhau. Phím 1-4 = chuông của đội 1-4. -->
+<script>
+/* ====== SỬA NỘI DUNG Ở ĐÂY / EDIT CONTENT HERE ====== */
+const GAME_DATA = {
+ "points": [
+  50,
+  40,
+  30,
+  20,
+  10
+ ],
+ "pick": 20,
+ "steal": 10,
+ "round2seconds": 15,
+ "round1": [
+  {
+   "answer": "Tet (Lunar New Year)",
+   "clues": [
+    "My date changes every year.",
+    "People clean their homes before I come.",
+    "On my first day, people don’t sweep the floor.",
+    "Families make or buy banh chung.",
+    "Children get red envelopes."
+   ]
+  },
+  {
+   "answer": "Mid-Autumn Festival",
+   "clues": [
+    "My date is in the lunar calendar.",
+    "People look up at the sky on my night.",
+    "Children love me. There is often a lion dance.",
+    "Children carry lanterns in the street.",
+    "Everybody eats mooncakes."
+   ]
+  },
+  {
+   "answer": "Christmas",
+   "clues": [
+    "I am in winter in Europe, but in summer in Australia.",
+    "Some people start to prepare weeks before me.",
+    "Families sing special songs for me.",
+    "People put a star on a tree.",
+    "An old man in red brings presents."
+   ]
+  },
+  {
+   "answer": "Halloween",
+   "clues": [
+    "I am on the last day of a month.",
+    "I am fun in the evening, not in the morning.",
+    "People watch scary films and wear strange clothes.",
+    "People cut a face into a pumpkin.",
+    "Children say, “Trick or treat!”"
+   ]
+  },
+  {
+   "answer": "Valentine’s Day",
+   "clues": [
+    "I am in the shortest month of the year.",
+    "Restaurants are very busy in the evening.",
+    "In Japan, many women give chocolate to men on this day.",
+    "People send cards with hearts.",
+    "Couples give red roses. I am on 14 February."
+   ]
+  },
+  {
+   "answer": "Teachers’ Day",
+   "clues": [
+    "In Vietnam, I am near the end of the year.",
+    "Flower shops are very busy before me.",
+    "Students often sing and dance on a stage.",
+    "Old students come back to visit their school.",
+    "We say thank you to the people who teach us."
+   ]
+  },
+  {
+   "answer": "New Year’s Eve",
+   "clues": [
+    "I am only one evening long.",
+    "Many people go to bed very late.",
+    "In Spain, people eat 12 grapes for good luck.",
+    "People count down from ten.",
+    "I am on 31 December."
+   ]
+  },
+  {
+   "answer": "Hung Kings’ Festival",
+   "clues": [
+    "My date is in the lunar calendar.",
+    "I am a public holiday in Vietnam.",
+    "Many people climb a mountain on my day.",
+    "People go to a famous temple in Phu Tho.",
+    "We remember the first kings of Vietnam."
+   ]
+  },
+  {
+   "answer": "Easter",
+   "clues": [
+    "I am always on a Sunday.",
+    "I am in spring in Europe.",
+    "Families have a big meal together. Many people go to church.",
+    "Children look for something in the garden.",
+    "A rabbit brings chocolate eggs."
+   ]
+  },
+  {
+   "answer": "Women’s Day (8 March)",
+   "clues": [
+    "I am in the first half of the year.",
+    "Many countries celebrate me on the same day.",
+    "Many people buy flowers for me.",
+    "Some men cook dinner on my day.",
+    "Say something nice to your mum, sister or female teacher!"
+   ]
+  },
+  {
+   "answer": "Children’s Day",
+   "clues": [
+    "In Vietnam, I am in the summer.",
+    "Parks and cinemas are very busy.",
+    "Many parents buy something on my day.",
+    "Adults don’t get presents, sorry!",
+    "I am on 1 June. I am for kids!"
+   ]
+  },
+  {
+   "answer": "National Day of Vietnam",
+   "clues": [
+    "I am a public holiday.",
+    "I am just before the new school year.",
+    "Streets are red and yellow.",
+    "We remember a famous speech in 1945.",
+    "I am on 2 September."
+   ]
+  }
+ ],
+ "round2": [
+  {
+   "clue": "🧧 🌸 🎆",
+   "answer": "Tet (Lunar New Year)",
+   "task": "Everyone says “Happy New Year!” in the happiest voice."
+  },
+  {
+   "clue": "🐇 🏮 🥮",
+   "answer": "Mid-Autumn Festival",
+   "task": "Say one thing children do at this festival."
+  },
+  {
+   "clue": "🎅 🎄 🎁",
+   "answer": "Christmas",
+   "task": "Sing one line of a Christmas song together!"
+  },
+  {
+   "clue": "🎃 👻 🍬",
+   "answer": "Halloween",
+   "task": "Make a scary face for 3 seconds."
+  },
+  {
+   "clue": "🎂 🕯️ 🎈",
+   "answer": "birthday",
+   "task": "Who has the next birthday in class? Ask and find out!"
+  },
+  {
+   "clue": "🌹 💌 🍫",
+   "answer": "Valentine’s Day",
+   "task": "Say something nice to the person next to you."
+  },
+  {
+   "clue": "👩‍🏫 💐 📅",
+   "answer": "Teachers’ Day",
+   "task": "Finish: “My favourite teacher is… because…”"
+  },
+  {
+   "clue": "🎇 🕛 🥳",
+   "answer": "New Year’s Eve",
+   "task": "Count down from 10 to 1 together!"
+  },
+  {
+   "clue": "👑 ⛰️ 🐉",
+   "answer": "Hung Kings’ Festival",
+   "task": "Is it before or after Tet? Tell your partner."
+  },
+  {
+   "clue": "🍚 🍃 🐖 🔥",
+   "answer": "making banh chung",
+   "task": "Act it out: wrap a banh chung with your hands."
+  },
+  {
+   "clue": "🦁 🥁 💃",
+   "answer": "lion dance",
+   "task": "Stand up and dance like a lion for 5 seconds!"
+  },
+  {
+   "clue": "🥚 🐰 🌷",
+   "answer": "Easter",
+   "task": "Say 3 colours you can paint an egg."
+  },
+  {
+   "clue": "👰 🤵 💍",
+   "answer": "wedding",
+   "task": "Say one thing people do at a wedding."
+  },
+  {
+   "clue": "👵 🧧 💵",
+   "answer": "lucky money",
+   "task": "Act it out: give lucky money with two hands and say a wish!"
+  },
+  {
+   "clue": "🧹 🏠 ✨",
+   "answer": "cleaning the house for Tet",
+   "task": "Act it out: clean your desk in 5 seconds!"
+  },
+  {
+   "clue": "🌳 💧 🌱",
+   "answer": "tree planting festival",
+   "task": "Finish: “We should plant more trees because…”"
+  }
+ ]
+};
+/* ====== HẾT PHẦN NỘI DUNG ====== */
+</script>
+<style>
+*{box-sizing:border-box;margin:0}html,body{height:100%}
+body{font-family:Montserrat,"Segoe UI",Arial,sans-serif;color:#1E3320;background:linear-gradient(160deg,#FFF6DD,#FFE1CF);overflow-x:hidden;display:flex;flex-direction:column;min-height:100vh}
+button{font:inherit;cursor:pointer;border:0}button:focus-visible{outline:4px solid #1D5FBF;outline-offset:3px}
+header{display:flex;gap:10px;align-items:center;padding:10px 18px;background:#fff;box-shadow:0 2px 10px #0002;flex-wrap:wrap}
+header h1{font-size:clamp(18px,2vw,28px);margin-right:auto}
+.tb{background:#E3F4CC;color:#1E3320;font-weight:700;border-radius:12px;padding:10px 14px;font-size:16px}.tb.on{background:#2E9E4F;color:#fff}
+main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px;text-align:center;width:100%}
+.big{font-size:clamp(28px,4.2vw,64px);font-weight:800;line-height:1.2}.mid{font-size:clamp(20px,2.3vw,34px);line-height:1.4}.sm{font-size:clamp(16px,1.5vw,22px)}
+.card{background:#fff;border-radius:28px;padding:clamp(18px,3vw,44px);box-shadow:0 10px 40px #0002;max-width:1250px;width:100%}
+.go{background:#FF7043;color:#1b0d06;font-weight:800;border-radius:18px;padding:16px 34px;font-size:clamp(20px,2vw,30px);margin:10px;box-shadow:0 6px 0 #c94b22}.go:active{transform:translateY(4px);box-shadow:0 2px 0 #c94b22}.go.alt{background:#2E9E4F;color:#fff;box-shadow:0 6px 0 #1F7A3A}
+.bar{height:20px;border-radius:12px;background:#e6ecdf;overflow:hidden;margin:18px auto;max-width:900px;width:100%}.bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#FF7043,#FFC857)}
+.sec{font-size:clamp(30px,4vw,60px);font-weight:800}
+#teams{display:flex;gap:12px;justify-content:center;padding:8px;flex-wrap:wrap}.tm{background:#fff;border-radius:16px;padding:8px 14px;display:flex;gap:10px;align-items:center;font-weight:800;font-size:20px;box-shadow:0 3px 10px #0002}.tm button{width:36px;height:36px;border-radius:10px;background:#E3F4CC;font-weight:800}
+.hide{display:none!important}
+@keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.06)}100%{transform:scale(1);opacity:1}}.pop{animation:pop .45s both}
+@keyframes sh{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}.shake{animation:sh .18s 3}
+.cf{position:fixed;top:-20px;width:12px;height:18px;z-index:9;animation:fall 2.4s linear forwards;pointer-events:none}@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#bT{display:none}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(10px,1.6vw,24px);width:100%;max-width:1150px}.env{aspect-ratio:1.5;border-radius:20px;background:linear-gradient(#D7261E,#B3130C);color:#FFD65A;font-weight:800;font-size:clamp(28px,4vw,64px);box-shadow:0 8px 0 #7d0b06;position:relative;transition:transform .2s}.env:hover{transform:translateY(-6px) rotate(-1.5deg)}.env:before{content:"";position:absolute;left:0;right:0;top:0;height:34%;background:#F0483E;clip-path:polygon(0 0,100% 0,50% 100%);border-radius:20px 20px 0 0}.env.lan{background:linear-gradient(#FFC857,#F2A51F);color:#7d0b06;box-shadow:0 8px 0 #b87508}.env.lan:before{display:none}.env.done{background:#eadfce;color:#8a7350;box-shadow:none}.env.done:before{display:none}.cl{font-size:clamp(60px,11vw,170px);line-height:1.15;white-space:nowrap}.op{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}.op button{background:#FFF3D6;border-radius:18px;padding:12px;font-weight:700;font-size:clamp(18px,1.9vw,28px)}.op .ok{background:#2E9E4F;color:#fff}.op .no{background:#ffb4a3}
+.clues{display:grid;gap:8px;text-align:left}.clue{display:flex;gap:14px;align-items:center;background:#FFF3D6;border-radius:14px;padding:8px 14px;font-weight:700;font-size:clamp(18px,2.2vw,32px);min-height:54px}.clue b{background:#B3130C;color:#FFD65A;border-radius:10px;padding:4px 12px;min-width:70px;text-align:center;flex:none}.clue.off{background:#f3efe6;color:#a59a86}.clue.off b{background:#d8cfbd;color:#6f6552}.clue.now{outline:4px solid #FFC857}
+.bells{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:10px}.bell{background:#D7261E;color:#fff;font-weight:800;border-radius:16px;padding:12px 20px;font-size:clamp(18px,2vw,28px);box-shadow:0 6px 0 #7d0b06}.bell:disabled{background:#d8cfbd;color:#6f6552;box-shadow:none;cursor:default}.turn{background:#FFC857;border-radius:14px;padding:8px 20px;font-weight:800;display:inline-block}.tm.act{outline:4px solid #FF7043}
+.ch{display:inline-flex;gap:8px;align-items:center;margin:4px 14px}.pod{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:14px 0}.pod div{background:#FFF3D6;border-radius:18px;padding:12px 20px;font-weight:800;font-size:clamp(20px,2.2vw,32px)}.pod .w{background:#FFC857;transform:scale(1.08)}
+@media(max-width:700px){.op{grid-template-columns:1fr}.env{font-size:24px}}
+@media(max-height:820px){.clue{min-height:0;padding:5px 12px;font-size:clamp(17px,1.8vw,25px)}.clues{gap:5px}.bell{padding:8px 16px;font-size:20px}.grid .env{padding:3.2vh 0}}
+
+@media (max-height:820px){header{padding:6px 14px}main{padding:8px}.card{padding:12px 24px}.big{font-size:clamp(24px,3.1vw,42px)}.mid{font-size:clamp(18px,1.9vw,26px)}.sec{font-size:30px;line-height:1.1}.bar{height:14px;margin:8px auto}.go{padding:10px 26px;margin:6px;font-size:22px}#teams{padding:4px}.ic{font-size:70px!important;line-height:1.1}.env{height:auto!important;min-height:0!important;max-height:20vh}.cl{font-size:80px!important;line-height:1.15}.grid{gap:10px!important}#an .mid{margin:8px 0 4px!important}}
+</style></head><body>
+<header><h1>🧧 Lucky Envelopes</h1>
+<label class="sm">⏱ <select id="secs" class="tb" aria-label="Seconds"><option value="5">5s</option><option value="8" selected>8s</option><option value="10">10s</option><option value="15">15s</option></select></label>
+<button class="tb" id="bT">👥 Teams</button><button class="tb on" id="bS" aria-label="Sound">🔊 Sound</button><button class="tb" id="bR">↻ Restart</button><button class="tb" id="bF">⛶ Full screen</button></header>
+<div id="teams" class="hide"></div><main id="m"></main>
+<script>
+const $=i=>document.getElementById(i),m=$('m');let snd=true,ac,tid,solo=false,right=0,wrong=[];
+function tone(f,d=.15,w=0,ty='triangle',v=.16){if(!snd)return;ac=ac||new(window.AudioContext||webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+w;o.type=ty;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)}
+const good=()=>[523,659,784,1047].forEach((f,i)=>tone(f,.25,i*.09)),bad=()=>[300,220].forEach((f,i)=>tone(f,.3,i*.16,'sawtooth',.08)),drum=()=>[...Array(8)].forEach((_,i)=>tone(140+i*25,.07,i*.06,'square',.07));
+function confetti(){for(let i=0;i<36;i++){const e=document.createElement('i');e.className='cf';e.style.left=Math.random()*100+'vw';e.style.background=['#FF7043','#FFC857','#2E9E4F','#5BB2F5'][i%4];e.style.animationDelay=Math.random()*.5+'s';document.body.append(e);setTimeout(()=>e.remove(),3200)}}
+function stop(){clearInterval(tid)}
+function timer(s,done){stop();const end=Date.now()+s*1000;let last=s;const b=$('bar'),n=$('sec');const f=()=>{const l=Math.max(0,(end-Date.now())/1000);if(b)b.style.width=l/s*100+'%';const c=Math.ceil(l);if(n)n.textContent=c;if(c<last&&c>0){tone(c<=3?880:520,.08);last=c}if(l<=0){stop();done()}};f();tid=setInterval(f,100)}
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const names=['🦊 Foxes','🐼 Pandas','🐯 Tigers','🦉 Owls'];let pts=[0,0,0,0],nt=0;
+function teams(){$('teams').classList.toggle('hide',!nt);$('bT').classList.toggle('on',!!nt);$('bT').textContent=nt?`👥 ${nt} teams`:'👥 Teams';$('teams').innerHTML=names.slice(0,nt).map((n,i)=>`<div class="tm">${n} <button onclick="pt(${i},-10)" aria-label="minus">−</button><span>${pts[i]}</span><button onclick="pt(${i},10)" aria-label="plus">+</button></div>`).join('')}
+function pt(i,d){pts[i]=Math.max(0,pts[i]+d);if(d>0)tone(990,.12);teams()}
+$('bT').onclick=()=>{nt=nt==0?2:nt==4?0:nt+1;teams()};$('bS').onclick=e=>{snd=!snd;$('bS').classList.toggle('on',snd);$('bS').textContent=snd?'🔊 Sound':'🔇 Muted'};
+$('bF').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
+$('bR').onclick=()=>{stop();pts=[0,0,0,0];teams();home()};
+function start(s){solo=s;right=0;wrong=[];begin()}
+// Round 1: bells. Round 2: envelopes. Both rounds give every team the same number of picks.
+const D=GAME_DATA;let teamN=4,turns=1,rnd=1,q=[],done=new Set(),played=0,total=0,first=0,cur=0,open=false,clue=0,locked=new Set(),ringer=-1,seen=new Set(),soloMax=0;
+function teams(){const b=$('teams');b.classList.toggle('hide',!nt);b.innerHTML=names.slice(0,nt).map((n,i)=>`<div class="tm ${i===picker()&&total&&played<total?'act':''}">${n} <button onclick="pt(${i},-10)" aria-label="minus 10">−</button><span>${pts[i]}</span><button onclick="pt(${i},10)" aria-label="plus 10">+</button></div>`).join('')}
+const picker=()=>nt?(first+played)%nt:-1;
+function pick(k,v){k==='t'?teamN=v:turns=v;home()}
+function home(){stop();nt=0;total=0;open=false;teams();const c=(k,a,s)=>a.map(v=>`<button class="tb ${v===s?'on':''}" onclick="pick('${k}',${v})">${v}</button>`).join('');
+m.innerHTML=`<div class="card pop"><div class="cl">🔔🧧</div><div class="big">Lucky Envelopes</div><p class="mid" style="margin:10px 0">Round 1: read the clues and ring the bell.<br>Round 2: open a lucky envelope.</p><div class="sm"><span class="ch"><b>Teams</b>${c('t',[2,3,4],teamN)}</span><span class="ch"><b>Turns per team, each round</b>${c('n',[1,2,3],turns)}</span></div><button class="go" onclick="start(false)">▶ Class game</button><button class="go alt" onclick="start(true)">🙋 Practise alone</button></div>`}
+function begin(){pts=[0,0,0,0];nt=solo?0:teamN;seen=new Set();soloMax=0;intro(1)}
+function intro(r){stop();rnd=r;played=0;done=new Set();open=false;
+ if(r===1)q=shuf(D.round1);else{const fresh=shuf(D.round2.filter(x=>!seen.has(x.answer))),old=shuf(D.round2.filter(x=>seen.has(x.answer)));const need=solo?6:teamN*turns;q=fresh.length>=need?fresh:fresh.concat(old.slice(0,need-fresh.length));q=q.slice(0,Math.max(need,Math.min(12,q.length)))}
+ first=solo?0:r===1?0:nt-1;total=solo?6:Math.min(nt*turns,Math.floor(q.length/nt)*nt);teams();drum();
+ m.innerHTML=`<div class="card pop"><div class="cl">${r===1?'🔔':'🧧'}</div><div class="big">${r===1?'Round 1: Ring the bell!':'Round 2: Lucky envelopes'}</div><p class="mid" style="margin:10px 0">${r===1?`5 clues: hard ➜ easy. What festival am I?<br>Answer early = <b>${D.points[0]}</b> points. Answer late = <b>${D.points[4]}</b> points.${solo?'':'<br>Wrong answer? Your team is out of this question.'}`:`Look at the emojis. Guess the festival or tradition!${solo?'':`<br>Your envelope: <b>${D.pick}</b> points. Steal: <b>${D.steal}</b> points.`}`}</p><button class="go" onclick="${solo?'openQ(0)':'board()'}">Start ➜</button></div>`}
+function board(){stop();open=false;if(played>=total)return rnd===1?mid():fin();teams();m.innerHTML=`<p class="mid" style="margin-bottom:12px"><span class="turn">${names[picker()]}: choose a number!</span></p><div class="grid pop">${q.map((_,i)=>`<button class="env ${rnd===1?'lan':''} ${done.has(i)?'done':''}" ${done.has(i)?'disabled':''} onclick="openQ(${i})">${done.has(i)?'✓':(rnd===1?'🔔 ':'')+(i+1)}</button>`).join('')}</div><p class="sm" style="margin-top:12px">Question ${played+1} / ${total}</p>`}
+function mid(){good();teams();m.innerHTML=`<div class="card pop"><div class="big">End of Round 1</div>${podium()}<button class="go" onclick="intro(2)">🧧 Round 2 ➜</button></div>`}
+function podium(){const mx=Math.max(...pts.slice(0,nt));return '<div class="pod">'+names.slice(0,nt).map((n,i)=>({n,p:pts[i]})).sort((a,b)=>b.p-a.p).map(x=>`<div class="${x.p===mx&&mx?'w':''}">${x.p===mx&&mx?'🏆 ':''}${x.n}: ${x.p}</div>`).join('')+'</div>'}
+function openQ(i){if(done.has(i)||open)return;cur=i;open=true;locked=new Set();ringer=-1;clue=0;tone(660,.2);rnd===1?r1():r2()}
+/* ---------- Round 1 ---------- */
+function r1(){const c=q[cur];m.innerHTML=`<div class="card pop"><div class="sm"><b>${solo?played+1+' / '+total:'What festival am I?'}</b></div><div class="clues" id="cs">${c.clues.map((_,k)=>`<div class="clue off"><b>${D.points[k]}</b><span>?</span></div>`).join('')}</div><div class="bar"><i id="bar"></i></div><div class="op" id="op"></div><div id="an"></div><div id="ct"></div></div>`;
+ if(solo)opts(c.answer,D.round1);showClue()}
+function showClue(){const r=$('cs').children;[...r].forEach((e,k)=>{e.classList.toggle('off',k>clue);e.classList.toggle('now',k===clue);if(k<=clue)e.children[1].textContent=q[cur].clues[k]});tone(700+clue*60,.12);ctl();run()}
+function run(){timer(+$('secs').value,()=>{if(!open)return;if(clue<4){clue++;showClue()}else if(solo)end(-1);else{bad();ctl(true)}})}
+function ctl(){if(solo){$('ct').innerHTML=clue<4?'<button class="go alt" onclick="nextClue()">Next clue ➜</button>':'';return}
+ $('ct').innerHTML='<div class="bells">'+names.slice(0,nt).map((n,i)=>`<button class="bell" ${locked.has(i)?'disabled':''} onclick="ring(${i})">${locked.has(i)?'✗':'🔔'} ${n}</button>`).join('')+`</div>${clue<4?'<button class="go alt" onclick="nextClue()">Next clue ➜</button>':''}<button class="go" onclick="end(-1)">👀 Show answer</button>`}
+function nextClue(){if(open&&ringer<0&&clue<4){clue++;showClue()}}
+function ring(i){if(!open||rnd!==1||solo||ringer>=0||locked.has(i)||i>=nt)return;stop();ringer=i;[1318,1760,1318,1760].forEach((f,k)=>tone(f,.22,k*.1,'sine',.25));$('ct').innerHTML=`<p class="mid" style="margin:10px 0"><span class="turn">🔔 ${names[i]}: “I think it’s…”</span></p><button class="go alt" onclick="end(${i})">✅ Correct +${D.points[clue]}</button><button class="go" onclick="miss()">❌ Wrong</button>`}
+function miss(){if(!open||ringer<0)return;bad();locked.add(ringer);ringer=-1;if(locked.size>=nt)return end(-1);if(clue<4){clue++;showClue()}else{ctl();run()}}
+/* ---------- Round 2 ---------- */
+function r2(){const c=q[cur];m.innerHTML=`<div class="card pop"><div class="sm"><b>${solo?played+1+' / '+total:names[picker()]+' answer first'}</b></div><div class="cl">${c.clue}</div><div class="bar"><i id="bar"></i></div><div class="sec" id="sec"></div><div class="op" id="op"></div><div id="an"></div><div id="ct"></div></div>`;
+ if(solo)opts(c.answer,D.round2);else $('ct').innerHTML=`<button class="go alt" onclick="end(${picker()})">✅ Correct +${D.pick}</button><button class="go" onclick="steal()">❌ Wrong ➜ steal</button>`;
+ timer(D.round2seconds,()=>{if(!open)return;if(solo)end(-1);else{$('sec').textContent='⏰ Time!';bad()}})}
+function steal(){if(!open)return;stop();bad();$('sec').textContent='';$('ct').innerHTML=`<p class="mid">Who can steal?</p><div class="bells">${names.slice(0,nt).map((n,i)=>i===picker()?'':`<button class="bell" onclick="end(${i},1)">${n} +${D.steal}</button>`).join('')}</div><button class="go" onclick="end(-1)">👀 Nobody: show answer</button>`}
+/* ---------- shared ---------- */
+function opts(a,pool){shuf([a,...shuf(pool.map(x=>x.answer).filter(x=>x!==a)).slice(0,3)]).forEach(t=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>{if(!open)return;b.classList.add(t===a?'ok':'no');end(t===a?0:-1)};$('op').append(b)})}
+function end(w,st){if(!open)return;open=false;stop();const c=q[cur],r1_=rnd===1,p=r1_?D.points[clue]:st?D.steal:D.pick;if(solo){soloMax+=r1_?D.points[0]:D.pick;if(w>=0)right+=p;else wrong.push(c);[...$('op').children].forEach(b=>{if(b.textContent===c.answer)b.classList.add('ok')})}else if(w>=0)pts[w]+=p;
+ if(w>=0){good();confetti()}else if(solo){bad();m.firstChild.classList.add('shake')}else drum();seen.add(c.answer);done.add(cur);played++;teams();
+ if($('sec'))$('sec').textContent='';if(r1_)[...$('cs').children].forEach((e,k)=>{e.children[1].textContent=c.clues[k];e.classList.remove('off','now')});
+ $('an').innerHTML='<p class="big pop" style="color:#B3130C;margin:8px 0"></p>'+(r1_?'':'<p class="mid pop" style="background:#FFF3D6;border-radius:16px;padding:10px"></p>');$('an').children[0].textContent=c.answer+(w>=0?`  +${p}`:'');if(!r1_)$('an').children[1].textContent=(solo?'💬 ':'🎯 ')+c.task;
+ $('ct').innerHTML=`<button class="go alt" onclick="next()">${played>=total?(r1_?'End of Round 1 ➜':'🏁 Finish'):'Next ➜'}</button>`}
+function next(){if(!solo)return board();if(played>=total)return rnd===1?intro(2):fin();openQ(cur+1)}
+function fin(){stop();good();confetti();total=0;teams();m.innerHTML=`<div class="card pop"><div class="cl">🎆</div><div class="big">${solo?right+' / '+soloMax+' points':'Happy holidays!'}</div>${solo?'':podium()}<p class="mid" style="margin:10px 0">${solo?(wrong.length?'Look again:':'Perfect!'):'Tell your partner: which festival is your favourite? Why?'}</p><div class="sm" id="w"></div><button class="go" onclick="home()">↻ Play again</button></div>`;if(solo)wrong.forEach(c=>{const p=document.createElement('p');p.textContent=(c.clue||c.clues[4])+' → '+c.answer;$('w').append(p)})}
+addEventListener('keydown',e=>{if(e.repeat||e.target.tagName==='SELECT')return;if('1234'.includes(e.key)&&e.key)ring(+e.key-1)});
+
+home();
+</script></body></html>
